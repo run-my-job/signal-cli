@@ -1,11 +1,6 @@
 name: signal-cli CI
 
-on:
-  push:
-    branches:
-      - '**'
-  pull_request:
-  workflow_call:
+on: push
 
 permissions:
   contents: write # to fetch code (actions/checkout) and submit dependency graph (gradle/gradle-build-action)
@@ -13,10 +8,10 @@ permissions:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
-        java: [ '21', '24' ]
+        java: ['21', '24']
 
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +25,8 @@ jobs:
         with:
           dependency-graph: generate-and-submit
       - name: Install asciidoc
-        run: sudo apt update && sudo apt --no-install-recommends install -y asciidoc-base
+        run: sudo apt update && sudo apt --no-install-recommends install -y 
+          asciidoc-base
       - name: Build with Gradle
         run: ./gradlew --no-daemon build
       - name: Build man page
@@ -52,7 +48,7 @@ jobs:
 
   build-graalvm:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
